@@ -21,6 +21,10 @@ COMMUNITY_ADAPTER_EXAMPLES = [
     ("novelrare.com", "https://novelrare.com/novel/holistic-fantasy/"),
     ("kolnovel.com", "https://kolnovel.com/series/bastard/"),
     ("lightnovelstranslations.com", "https://lightnovelstranslations.com/novel/the-summoner-is-going-2/"),
+    ("rewayat.club", "https://rewayat.club/novel/extras-path-to-demon-king"),
+    ("www.inkitt.com", "https://www.inkitt.com/stories/1700726"),
+    ("www.inkitt.com", "https://inkitt.com/stories/romance/1700726"),
+    ("wtr-lab.com", "https://wtr-lab.com/en/novel/129863/soul-land-continent-transmigration-wang-sheng-becomes-a-god-starting-from-zhan-hu"),
 ]
 
 
@@ -47,6 +51,9 @@ def test_community_adapter_example_urls_match():
         "novelrare.com",
         "kolnovel.com",
         "lightnovelstranslations.com",
+        "rewayat.club",
+        "www.inkitt.com",
+        "wtr-lab.com",
     }
     examples = dict(adapters.getSiteExamples())
     for domain in domains:

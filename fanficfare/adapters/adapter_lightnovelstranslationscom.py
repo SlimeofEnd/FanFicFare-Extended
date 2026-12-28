@@ -98,7 +98,33 @@ class LightNovelsTranslationsComAdapter(BaseSiteAdapter):
         toc_soup = self.make_soup(toc_html)
 
         seen = set()
-        for a in toc_soup.select(".chapter-item a[href]"):
+        self._extract_chapters_from_toc(toc_soup, seen)
+
+        volume_urls = []
+        seen_volumes = set()
+        for a in toc_soup.select("a[href*='lnt_volume=']"):
+            vol_url = urljoin(self.url, a["href"].strip())
+            if vol_url not in seen_volumes:
+                seen_volumes.add(vol_url)
+                volume_urls.append(vol_url)
+
+        seen_pages = {toc_url}
+        for vol_url in volume_urls:
+            current_url = vol_url
+            while current_url and current_url not in seen_pages:
+                seen_pages.add(current_url)
+                vol_html = self.get_request(current_url, referer=toc_url)
+                vol_soup = self.make_soup(vol_html)
+                self._extract_chapters_from_toc(vol_soup, seen)
+                next_link = None
+                for a in vol_soup.select("a[href*='lnt_page=']"):
+                    if "next" in stripHTML(a).strip().lower():
+                        next_link = urljoin(self.url, a["href"].strip())
+                        break
+                current_url = next_link
+
+    def _extract_chapters_from_toc(self, soup, seen):
+        for a in soup.select(".chapter-item a[href]"):
             chap_url = urljoin(self.url, a["href"].strip())
             if chap_url in seen or "tab=table_contents" in chap_url:
                 continue
@@ -110,7 +136,7 @@ class LightNovelsTranslationsComAdapter(BaseSiteAdapter):
         data = self.get_request(url)
         soup = self.make_soup(data)
 
-        content = soup.select_one(".text_story, .entry-content")
+        content = soup.select_one(".text_story") or soup.select_one(".entry-content")
         if not content:
             return ""
 

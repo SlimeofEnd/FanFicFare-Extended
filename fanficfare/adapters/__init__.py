@@ -153,6 +153,9 @@ from . import adapter_sonicmtlcom
 from . import adapter_novelrarecom
 from . import adapter_kolnovelcom
 from . import adapter_lightnovelstranslationscom
+from . import adapter_rewayatclub
+from . import adapter_inkittcom
+from . import adapter_wtrlabcom
 
 ## This bit of complexity allows adapters to be added by just adding
 ## importing.  It eliminates the long if/else clauses we used to need
