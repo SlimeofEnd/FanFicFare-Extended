@@ -142,6 +142,17 @@ from . import adapter_cfaa
 from . import adapter_althistorycom
 from . import adapter_pmdfanfiction
 from . import adapter_sofurrycom
+from . import base_fanmtl_adapter
+from . import adapter_fanmtlcom
+from . import adapter_wuxiaspotcom
+from . import adapter_readnovelfullcom
+from . import adapter_novgonet
+from . import adapter_mtlversecom
+from . import adapter_gutenbergorg
+from . import adapter_sonicmtlcom
+from . import adapter_novelrarecom
+from . import adapter_kolnovelcom
+from . import adapter_lightnovelstranslationscom
 
 ## This bit of complexity allows adapters to be added by just adding
 ## importing.  It eliminates the long if/else clauses we used to need

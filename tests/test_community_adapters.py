@@ -1,0 +1,58 @@
+# -*- coding: utf-8 -*-
+
+import pytest
+
+from fanficfare import adapters, configurable
+
+
+COMMUNITY_ADAPTER_EXAMPLES = [
+    ("www.fanmtl.com", "https://www.fanmtl.com/novel/i-can-copy-talents.html"),
+    ("www.fanmtl.com", "https://fanmtl.com/novel/i-can-copy-talents.html"),
+    ("www.wuxiaspot.com", "https://www.wuxiaspot.com/novel/top-talent-game-upgrade.html"),
+    ("www.wuxiaspot.com", "https://wuxiaspot.com/novel/top-talent-game-upgrade.html"),
+    ("readnovelfull.com", "https://readnovelfull.com/world-defying-dan-god-v1.html"),
+    ("readnovelfull.com", "https://www.readnovelfull.com/world-defying-dan-god-v1.html"),
+    ("novgo.net", "https://novgo.net/true-martial-world.html"),
+    ("mtlverse.com", "https://mtlverse.com/story/douluo-wuhun-ten-halls-of-hell-i-am-the-yin-emperor/"),
+    ("www.gutenberg.org", "https://www.gutenberg.org/ebooks/1342"),
+    ("www.gutenberg.org", "https://gutenberg.org/ebooks/1342"),
+    ("www.sonicmtl.com", "https://www.sonicmtl.com/novel/complete-martial-arts-attributes/"),
+    ("www.sonicmtl.com", "https://sonicmtl.com/novel/complete-martial-arts-attributes/"),
+    ("novelrare.com", "https://novelrare.com/novel/holistic-fantasy/"),
+    ("kolnovel.com", "https://kolnovel.com/series/bastard/"),
+    ("lightnovelstranslations.com", "https://lightnovelstranslations.com/novel/the-summoner-is-going-2/"),
+]
+
+
+@pytest.mark.parametrize("expected_section,url", COMMUNITY_ADAPTER_EXAMPLES)
+def test_community_adapter_registration_and_url_validation(expected_section, url):
+    sections = adapters.getConfigSectionsFor(url)
+    assert expected_section in sections
+
+    cfg = configurable.Configuration(sections, "EPUB", lightweight=True)
+    adapter = adapters.getAdapter(cfg, url)
+    assert adapter.getConfigSection() == expected_section
+    assert adapter.validateURL()
+
+
+def test_community_adapter_example_urls_match():
+    domains = {
+        "www.fanmtl.com",
+        "www.wuxiaspot.com",
+        "readnovelfull.com",
+        "novgo.net",
+        "mtlverse.com",
+        "www.gutenberg.org",
+        "www.sonicmtl.com",
+        "novelrare.com",
+        "kolnovel.com",
+        "lightnovelstranslations.com",
+    }
+    examples = dict(adapters.getSiteExamples())
+    for domain in domains:
+        assert domain in examples
+        for example_url in examples[domain]:
+            sections = adapters.getConfigSectionsFor(example_url)
+            cfg = configurable.Configuration(sections, "EPUB", lightweight=True)
+            adapter = adapters.getAdapter(cfg, example_url)
+            assert adapter.validateURL()
