@@ -25,6 +25,13 @@ COMMUNITY_ADAPTER_EXAMPLES = [
     ("www.inkitt.com", "https://www.inkitt.com/stories/1700726"),
     ("www.inkitt.com", "https://inkitt.com/stories/romance/1700726"),
     ("wtr-lab.com", "https://wtr-lab.com/en/novel/129863/soul-land-continent-transmigration-wang-sheng-becomes-a-god-starting-from-zhan-hu"),
+    ("www.wuxiabox.com", "https://www.wuxiabox.com/novel/scoring-the-sacred-body-of-the-ancients-from-the-get-go.html"),
+    ("www.wuxiabox.com", "https://wuxiabox.com/novel/scoring-the-sacred-body-of-the-ancients-from-the-get-go.html"),
+    ("novelphoenix.com", "https://novelphoenix.com/novel/perfecting-a-cultivation-technique-every-day"),
+    ("novelxo.online", "https://novelxo.online/book/the-dragon-kings-forbidden-witch"),
+    ("novelping.com", "https://novelping.com/book/severing-ties-the-sect-regrets-my-departure"),
+    ("wuxia.click", "https://wuxia.click/novel/my-vampire-system"),
+    ("www.baka-tsuki.org", "https://www.baka-tsuki.org/project/index.php?title=.Hack//Epitaph_of_Twilight"),
 ]
 
 
@@ -54,6 +61,12 @@ def test_community_adapter_example_urls_match():
         "rewayat.club",
         "www.inkitt.com",
         "wtr-lab.com",
+        "www.wuxiabox.com",
+        "novelphoenix.com",
+        "novelxo.online",
+        "novelping.com",
+        "wuxia.click",
+        "www.baka-tsuki.org",
     }
     examples = dict(adapters.getSiteExamples())
     for domain in domains:

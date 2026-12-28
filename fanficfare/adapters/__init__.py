@@ -156,6 +156,13 @@ from . import adapter_lightnovelstranslationscom
 from . import adapter_rewayatclub
 from . import adapter_inkittcom
 from . import adapter_wtrlabcom
+from . import adapter_wuxiaboxcom
+from . import base_novelxo_adapter
+from . import adapter_novelphoenixcom
+from . import adapter_novelxoonline
+from . import adapter_novelpingcom
+from . import adapter_wuxiaclick
+from . import adapter_bakatsukiorg
 
 ## This bit of complexity allows adapters to be added by just adding
 ## importing.  It eliminates the long if/else clauses we used to need
